@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AquaCare: chạy backend",
+      "type": "shell",
+      "command": "$secureDbPassword = Read-Host 'Nhập mật khẩu MariaDB' -AsSecureString; $env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $secureDbPassword).Password; $env:EXPOSE_RESET_LINK = 'true'; .\\mvnw.cmd spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}\\backend"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "AquaCare: chạy frontend",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}\\my-app"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "AquaCare: chạy ứng dụng",
+      "dependsOn": [
+        "AquaCare: chạy backend",
+        "AquaCare: chạy frontend"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
